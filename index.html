@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAEKAL® 2027 — Creative Strategist &amp; Living Archive</title>
+  <meta name="description" content="CHAEKAL® adalah personal digital archive yang mendokumentasikan perjalanan profesional, strategi kreatif, proyek, eksperimen, dan praktik personal Chaekal Difa." />
+  <meta property="og:title" content="CHAEKAL® 2027 — Personal Creative Archive" />
+  <meta property="og:description" content="I THINK. I OBSERVE. I BUILD. Creative Strategist working across brands, content, and campaigns." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Persistent Editorial Header (Hidden on Print) -->
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <a href="#/home" class="brand-lockup" aria-label="CHAEKAL Home">
+        <span class="brand-mark">CHAEKAL®</span>
+        <span class="brand-meta mono-label">LIVING ARCHIVE · V1.0</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#/home" class="nav-link" data-route="home">HOME</a>
+        <a href="#/index" class="nav-link" data-route="index">INDEX</a>
+        <a href="#/cv" class="nav-link" data-route="cv">CV / RESUME</a>
+        <a href="#/about" class="nav-link" data-route="about">ABOUT</a>
+        <a href="#/saved" class="nav-link" data-route="saved">SAVED <span id="savedBadge" class="saved-count">0</span></a>
+        <a href="#/contact" class="nav-link" data-route="contact">CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="pill-btn pill-outline mono-label" aria-pressed="true" title="Toggle Interactive Sound">
+          SOUND: ON
+        </button>
+        <button id="openReceiptBtn" class="pill-btn pill-outline mono-label" title="Quick Candidate Slip">
+          CV RECEIPT
+        </button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn mono-label" aria-label="Toggle Menu">MENU</button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNavPanel" class="mobile-nav-panel hidden">
+      <a href="#/home" class="mobile-nav-link" data-route="home">01 / HOME</a>
+      <a href="#/index" class="mobile-nav-link" data-route="index">02 / INDEX</a>
+      <a href="#/cv" class="mobile-nav-link" data-route="cv">03 / CV / RESUME</a>
+      <a href="#/about" class="mobile-nav-link" data-route="about">04 / ABOUT</a>
+      <a href="#/saved" class="mobile-nav-link" data-route="saved">05 / SAVED</a>
+      <a href="#/contact" class="mobile-nav-link" data-route="contact">06 / CONTACT</a>
+    </div>
+  </header>
+
+  <!-- Dynamic Route Outlet -->
+  <main id="appRoot" class="app-root"></main>
+
+  <!-- Persistent Footer (Hidden on Print) -->
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <div>
+        <div class="brand-mark-sm">CHAEKAL® 2027</div>
+        <p class="mono-label muted-text">A RECORD OF WORK, THOUGHT &amp; CREATION.</p>
+      </div>
+      <div class="footer-links mono-label">
+        <a href="#/index">INDEX</a>
+        <a href="#/cv">CV / RESUME</a>
+        <a href="https://www.behance.net/ripersonality" target="_blank" rel="noopener">BEHANCE</a>
+        <a href="https://instagram.com/chaekald" target="_blank" rel="noopener">INSTAGRAM</a>
+        <a href="mailto:Echaekal11@gmail.com">EMAIL</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE CAN DETAIL / HOTSPOT OVERLAY -->
+  <div id="canDetailOverlay" class="can-detail-overlay hidden no-print" role="dialog" aria-modal="true" aria-label="Can Collection Detail">
+    <div class="can-detail-shell">
+      <div class="can-detail-top">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="brand-mark-sm">CHAEKAL®</span>
+          <span id="canDetailCode" class="mono-label muted-text">01 · EXPERIENCE</span>
+        </div>
+        <button id="closeCanDetailBtn" class="spatial-zoom-close" style="position:static;" aria-label="Close detail">✕</button>
+      </div>
+      <div class="can-detail-body">
+        <div class="can-detail-visual">
+          <div class="can-hotspot-stage">
+            <img id="canDetailImg" src="" alt="" />
+            <div id="canHotspotPins" class="can-hotspot-pins"></div>
+          </div>
+          <p id="canHotspotCaption" class="mono-label muted-text" style="margin-top:12px; text-align:center;"></p>
+        </div>
+        <div class="can-detail-info">
+          <h2 id="canDetailTitle" class="section-title"></h2>
+          <p id="canDetailSummary" style="margin-top:8px; font-size:14px; color:#454440;"></p>
+          <div id="canHotspotList" style="margin-top:18px; border-top:1px solid var(--border);"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;">
+            <button id="canDetailIndexBtn" class="pill-btn pill-solid">OPEN IN ARCHIVE INDEX →</button>
+            <button id="canDetailLightboxBtn" class="pill-btn pill-outline hidden">OPEN SPATIAL LIGHTBOX</button>
+            <button id="canDetailReceiptBtn" class="pill-btn pill-outline">PRINT CV RECEIPT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPATIAL LIGHTBOX OVERLAY (best-run-655079.framer.app style for Visual Works) -->
+  <div id="spatialOverlay" class="spatial-overlay hidden no-print" role="dialog" aria-modal="true" aria-label="Spatial Lightbox">
+    <nav class="spatial-pill-nav" aria-label="Spatial navigation">
+      <button id="spatialTabLightbox" class="spatial-pill-btn active">Lightbox</button>
+      <button id="spatialTabLink" class="spatial-pill-btn">Link</button>
+      <button id="spatialCloseBtn" class="spatial-pill-btn spatial-pill-back">← Archive</button>
+    </nav>
+
+    <div id="spatialCanvasWrap" class="spatial-canvas-wrap">
+      <div id="spatialField" class="spatial-field"></div>
+    </div>
+
+    <div id="spatialLinkWrap" class="spatial-link-wrap hidden">
+      <div class="spatial-link-inner" id="spatialLinkInner"></div>
+    </div>
+
+    <div id="spatialZoomModal" class="spatial-zoom-modal hidden">
+      <button id="spatialZoomClose" class="spatial-zoom-close" aria-label="Close preview">✕</button>
+      <div class="spatial-zoom-content">
+        <img id="spatialZoomImg" src="" alt="" />
+        <div class="spatial-zoom-meta">
+          <span id="spatialZoomTitle" class="spatial-zoom-title"></span>
+          <span id="spatialZoomSub" class="mono-label muted-text"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THERMAL RECEIPT "CANDIDATE SLIP" OVERLAY -->
+  <div id="receiptOverlay" class="receipt-overlay hidden no-print" role="dialog" aria-modal="true" aria-label="Candidate CV Receipt">
+    <div class="receipt-stage">
+      <button id="closeReceiptBtn" class="receipt-close-btn" aria-label="Close receipt">✕</button>
+      <div class="receipt-paper" id="receiptPaper"></div>
+    </div>
+  </div>
+
+  <!-- One Data Source + Sound + Archive Engine + App -->
+  <script src="src/data/profile.js"></script>
+  <script src="src/data/collections.js"></script>
+  <script src="src/data/entries.js"></script>
+  <script src="src/lib/sound.js"></script>
+  <script src="src/lib/archive.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
